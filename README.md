@@ -1,5 +1,6 @@
 # Banking QA Automation
-A standalone educational Java banking model with 12 JUnit 5 unit tests. Amounts are represented in cents. No real banking services are involved.
+[![Banking QA Automated Tests](https://github.com/ChrisBeck3/banking-qa-automation/actions/workflows/tests.yml/badge.svg)](https://github.com/ChrisBeck3/banking-qa-automation/actions/workflows/tests.yml)
+A standalone educational Java banking model with 17 JUnit 5 unit tests. Amounts are represented in cents. No real banking services are involved.
 
 ## Run locally
 Install JDK 17 or newer and Maven 3.9+. Open this folder in VS Code with the Extension Pack for Java, or IntelliJ IDEA. In the terminal run `mvn test`. Reports appear in `target/surefire-reports`.
