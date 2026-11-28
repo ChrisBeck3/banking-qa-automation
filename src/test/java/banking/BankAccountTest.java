@@ -19,4 +19,43 @@ class BankAccountTest {
     @Test void negativeOpeningBalance() { assertThrows(IllegalArgumentException.class, () -> new BankAccount(-1)); }
     @Test void multipleTransactions() { account.deposit(20000); account.withdraw(10000); account.withdraw(5000); assertEquals(55000, account.getBalance()); }
     @Test void zeroOpeningBalance() { assertEquals(0, new BankAccount(0).getBalance()); }
+    @Test
+    void depositOneCent() {
+
+        account.deposit(1);
+
+        assertEquals(50001, account.getBalance());
+    }
+    @Test
+    void withdrawOneCent() {
+
+        account.withdraw(1);
+
+        assertEquals(49999, account.getBalance());
+    }
+    @Test
+    void withdrawFromEmptyAccount() {
+        BankAccount account = new BankAccount(0);
+
+        assertThrows(IllegalArgumentException.class,
+        () -> account.withdraw(100));
+
+        assertEquals(0, account.getBalance());
+    }
+    @Test
+    void depositAfterEmptyingAccount() {
+
+        account.withdraw(50000);
+        account.deposit(10000);
+
+        assertEquals(10000, account.getBalance());
+    }
+    @Test
+    void withdrawOneCentOverBalance() {
+
+        assertThrows(IllegalArgumentException.class,
+            () -> account.withdraw(50001));
+
+        assertEquals(50000, account.getBalance());
+    }
 }
